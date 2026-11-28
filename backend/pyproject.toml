@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoclipper-backend"
+version = "0.1.0"
+description = "Autonomous Stream Clipper, AI Viral Director, and Multi-Account Manager"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "aiosqlite>=0.20.0",
+    "faster-whisper>=1.1.0",
+    "pysubs2>=1.7.0",
+    "yt-dlp>=2025.1.0",
+    "streamlink>=7.0.0",
+    "edge-tts>=7.0.0",
+    "httpx>=0.28.0",
+    "websockets>=13.0",
+    "playwright>=1.49.0",
+    "python-multipart>=0.0.12",
+    "imageio-ffmpeg>=0.5.1",
+    "opencv-contrib-python>=4.10.0",
+    "numpy>=2.0.0",
+    "pillow>=11.0.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

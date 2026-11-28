@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+body {
+  background-color: #020617;
+  color: #f1f5f9;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Native <progress> styling for storage meter and analytics campaign/goal bars */
+progress.storage-progress,
+progress.analytics-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  --progress-bar-radius: 9999px;
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track, #1e293b);
+  display: block;
+  width: 100%;
+  height: 0.45rem;
+}
+
+progress.analytics-progress {
+  height: 0.55rem;
+}
+
+progress.storage-progress::-webkit-progress-bar,
+progress.analytics-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.storage-progress::-webkit-progress-value,
+progress.analytics-progress::-webkit-progress-value {
+  background: var(--progress-bar-fill, #10b981);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
+}
+
+progress.storage-progress::-moz-progress-bar,
+progress.analytics-progress::-moz-progress-bar {
+  background: var(--progress-bar-fill, #10b981);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
+}
+
+/* Accessible visually-hidden live status announcer (never display: none) */
+.sr-only-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Responsive & sortable analytics tables (container queries + CSS-driven aria-sort chevrons) */
+.analytics-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 78vh);
+  container-type: inline-size;
+}
+
+.analytics-table-wrapper:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+.analytics-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.analytics-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #0f172a;
+}
+
+.analytics-table th {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+  border-bottom: 1px solid #1e293b;
+}
+
+.analytics-table th:has(> button) {
+  padding: 0;
+}
+
+.analytics-table .sort-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: 100%;
+  min-block-size: 28px;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.analytics-table .sort-header-btn:hover {
+  color: #f8fafc;
+  background: rgb(30 41 59 / 0.6);
+}
+
+.analytics-table .sort-header-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+.analytics-table th[aria-sort] .sort-header-btn {
+  color: #e2e8f0;
+}
+
+.analytics-table .sort-chevron {
+  display: inline-block;
+  inline-size: 0.75rem;
+  text-align: center;
+  color: #38bdf8;
+}
+
+.analytics-table .sort-chevron::before {
+  content: "↕";
+  color: #475569;
+  font-size: 0.7rem;
+}
+
+.analytics-table th[aria-sort="ascending"] .sort-chevron::before {
+  content: "▲";
+  color: #38bdf8;
+}
+
+.analytics-table th[aria-sort="descending"] .sort-chevron::before {
+  content: "▼";
+  color: #38bdf8;
+}
+
+@container (width >= 640px) {
+  .analytics-table {
+    min-inline-size: 760px;
+  }
+}
+
+/* Stacked card layout when table container narrows below 640px */
+@container (width < 640px) {
+  .analytics-table-wrapper {
+    max-block-size: none;
+  }
+
+  .analytics-table,
+  .analytics-table thead,
+  .analytics-table tbody,
+  .analytics-table tr,
+  .analytics-table th,
+  .analytics-table td {
+    display: block;
+  }
+
+  .analytics-table thead {
+    display: none;
+  }
+
+  .analytics-table tr {
+    margin-block-end: 0.875rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #1e293b;
+    background: rgb(15 23 42 / 0.85);
+  }
+
+  .analytics-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding: 0 0 0.5rem 0;
+    margin-block-end: 0.5rem;
+    border-bottom: 1px solid #1e293b;
+    background: #0f172a;
+    white-space: normal;
+  }
+
+  .analytics-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+  }
+
+  .analytics-table td::before {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .analytics-table-campaigns {
+    --label-2: "Status";
+    --label-3: "Published";
+    --label-4: "Avg Score";
+    --label-5: "Real Views";
+    --label-6: "Avg / Post";
+    --label-7: "Engagement";
+    --label-8: "Claims";
+    --label-9: "Verified / Est $";
+  }
+
+  .analytics-table-campaigns td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .analytics-table-campaigns td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .analytics-table-campaigns td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .analytics-table-campaigns td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .analytics-table-campaigns td:nth-child(6)::before { content: var(--label-6) ": "; }
+  .analytics-table-campaigns td:nth-child(7)::before { content: var(--label-7) ": "; }
+  .analytics-table-campaigns td:nth-child(8)::before { content: var(--label-8) ": "; }
+  .analytics-table-campaigns td:nth-child(9)::before { content: var(--label-9) ": "; }
+
+  .analytics-table-videos {
+    --label-2: "Campaign";
+    --label-3: "Platform";
+    --label-4: "Post";
+    --label-5: "Views";
+    --label-6: "Engagement";
+    --label-7: "Bounty Claim";
+    --label-8: "Payout";
+    --label-9: "Source";
+  }
+
+  .analytics-table-videos td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .analytics-table-videos td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .analytics-table-videos td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .analytics-table-videos td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .analytics-table-videos td:nth-child(6)::before { content: var(--label-6) ": "; }
+  .analytics-table-videos td:nth-child(7)::before { content: var(--label-7) ": "; }
+  .analytics-table-videos td:nth-child(8)::before { content: var(--label-8) ": "; }
+  .analytics-table-videos td:nth-child(9)::before { content: var(--label-9) ": "; }
+}
